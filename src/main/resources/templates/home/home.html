@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello</title>
+</head>
+<body>
+
+<h1 th:text="${message}">XIN CHÀO HUTECH!</h1>
+
+<hr>
+
+<h2>CÂU 1 – THÔNG TIN SẢN PHẨM</h2>
+<p><b>ID:</b> <span th:text="${product.id}"></span></p>
+<p><b>Tên sản phẩm:</b> <span th:text="${product.name}"></span></p>
+<p>
+    Giá:
+    <span th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></span> VNĐ
+</p>
+<p><b>Số lượng:</b> <span th:text="${product.quantity}"></span></p>
+<p><b>Danh mục:</b> <span th:text="${product.category}"></span></p>
+<p>
+    <b>Trạng thái:</b>
+    <span th:text="${product.available ? 'Đang bán' : 'Ngừng bán'}"></span>
+</p>
+
+<hr>
+
+<h2>CÂU 2 – DANH SÁCH SẢN PHẨM</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>STT</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Danh mục</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    <tr th:each="item, iter : ${products}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${item.name}"></td>
+        <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.category}"></td>
+        <td th:text="${item.available ? 'Đang bán' : 'Ngừng bán'}"></td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>CÂU 3 – DANH SÁCH TÊN & GIÁ</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>STT</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá (VNĐ)</th>
+    </tr>
+
+    <tr th:each="item, iterStat : ${namePriceList}">
+        <td th:text="${iterStat.count}"></td>
+        <td th:text="${item.name}"></td>
+        <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')}"></td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>CÂU 4 – SẢN PHẨM CÒN HÀNG</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>STT</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Danh mục</th>
+    </tr>
+
+    <tr th:each="item, iter : ${inStockProducts}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${item.name}"></td>
+        <td th:text="${#numbers.formatDecimal(item.price,0,'COMMA',0,'POINT')}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.category}"></td>
+    </tr>
+</table>
+
+<hr>
+<h2>CÂU 5 – KIỂM TRA GIÁ > 30.000.000</h2>
+<p>
+    <b>Kết quả:</b>
+    <span th:text="${hasExpensiveProduct ? 'CÓ sản phẩm trên 30 triệu' : 'KHÔNG có sản phẩm trên 30 triệu'}"></span>
+</p>
+
+<hr>
+<h2>CÂU 6 – ACCESSORIES CÓ ĐANG BÁN?</h2>
+<p>
+    <b>Kết quả:</b>
+    <span th:text="${allAccessoriesAvailable ? 'TẤT CẢ đang bán' : 'CÓ sản phẩm ngừng bán'}"></span>
+</p>
+
+<hr>
+<h2>CÂU 7 – TỔNG GIÁ TRỊ KHO</h2>
+<p>
+    <b>Tổng giá trị:</b>
+    <span th:text="${#numbers.formatDecimal(totalInventoryValue,0,'COMMA',0,'POINT')}"></span> VNĐ
+</p>
+
+<hr>
+<h2>CÂU 8 – THÔNG TIN SẢN PHẨM</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>STT</th>
+        <th>Thông tin</th>
+    </tr>
+
+    <tr th:each="info, iter : ${productInfoList}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${info}"></td>
+    </tr>
+</table>
+
+<hr>
+<h2>CÂU 9 – THUỘC TÍNH & GIÁ TRỊ</h2>
+
+<div th:each="p, stat : ${productPropertiesList}"
+     style="margin-bottom:20px; width:500px;">
+
+    <h4 th:text="'Sản phẩm ' + ${stat.count}"></h4>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <tr>
+            <th width="40%">Thuộc tính</th>
+            <th>Giá trị</th>
+        </tr>
+
+        <tr>
+            <td>ID</td>
+            <td th:text="${p.id}"></td>
+        </tr>
+
+        <tr>
+            <td>Tên</td>
+            <td th:text="${p.name}"></td>
+        </tr>
+
+        <tr>
+            <td>Giá</td>
+            <td th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')} + ' VNĐ'"></td>
+        </tr>
+
+        <tr>
+            <td>Số lượng</td>
+            <td th:text="${p.quantity}"></td>
+        </tr>
+
+        <tr>
+            <td>Danh mục</td>
+            <td th:text="${p.category}"></td>
+        </tr>
+
+        <tr>
+            <td>Trạng thái</td>
+            <td th:text="${p.isAvailable ? 'Đang bán' : 'Ngừng bán'}"></td>
+        </tr>
+    </table>
+</div>
+
+
+<hr>
+<h2>CÂU 10 – SẢN PHẨM ĐANG BÁN & CÒN HÀNG</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>STT</th>
+        <th>Tên sản phẩm</th>
+    </tr>
+
+    <tr th:each="name, iter : ${sellingAndInStockNames}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${name}"></td>
+    </tr>
+</table>
+</body>
+</html>
